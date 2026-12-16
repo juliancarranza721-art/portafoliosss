@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de Evidencias</title>
+<style>
+  :root{
+    --papel:#f7f9fb; --tinta:#1b2733; --azul:#1f4e79; --azul-claro:#dce8f3;
+    --verde:#2f7d6d; --borde:#c9d4de; --suave:#5b6b7a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,"Times New Roman",serif;background:var(--papel);color:var(--tinta);line-height:1.7}
+  h1,h2,h3,nav,table,button,summary{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+  a{color:var(--azul)}
+  :focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+
+  nav{position:sticky;top:0;z-index:10;background:var(--azul);display:flex;flex-wrap:wrap;gap:.2rem;padding:.5rem 1rem;justify-content:center;align-items:center}
+  nav a{color:#fff;text-decoration:none;font-size:.85rem;padding:.35rem .7rem;border-radius:4px}
+  nav a:hover{background:rgba(255,255,255,.18)}
+  nav .sep{color:rgba(255,255,255,.4);padding:0 .2rem}
+  nav a.unidad{padding:.35rem .5rem}
+
+  main{max-width:900px;margin:0 auto;padding:0 1.2rem}
+  section{padding:3.5rem 0;border-bottom:1px solid var(--borde);scroll-margin-top:3.5rem}
+  h2{font-size:1.9rem;color:var(--azul);margin-bottom:1.2rem}
+  h3{font-size:1.2rem;margin:1.4rem 0 .5rem;color:var(--tinta)}
+  p{margin-bottom:1rem;max-width:70ch}
+  .pendiente{color:var(--suave);font-style:italic}
+
+  /* Música */
+  .musica{position:fixed;right:1rem;bottom:1rem;z-index:20;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+  .btn-musica{background:var(--verde);color:#fff;border:0;padding:.7rem 1.2rem;border-radius:999px;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .btn-musica:hover{background:var(--azul)}
+  .panel-musica{position:absolute;right:0;bottom:3.4rem;width:min(320px,90vw);background:#fff;border:1px solid var(--borde);border-top:4px solid var(--verde);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .panel-musica[hidden]{display:none}
+  .panel-musica .cabeza{padding:.6rem .9rem;background:var(--azul-claro);font-size:.9rem}
+  .panel-musica .cabeza strong{display:block;color:var(--azul)}
+  .panel-musica audio{width:100%;display:block}
+  .panel-musica select{width:100%;padding:.55rem .9rem;border:0;border-bottom:1px solid var(--borde);background:#fff;font-size:.9rem;color:var(--tinta)}
+  .controles{display:flex;gap:.4rem;padding:.5rem .9rem}
+  .controles button{flex:1;background:var(--azul);color:#fff;border:0;padding:.4rem;border-radius:4px;cursor:pointer;font-size:.9rem}
+  .controles button:hover{background:var(--verde)}
+  #playlist{list-style:none;margin:0;padding:0;max-height:200px;overflow-y:auto;border-top:1px solid var(--borde)}
+  #playlist li{margin:0}
+  #playlist button{width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--borde);padding:.55rem .9rem;font-size:.9rem;cursor:pointer;color:var(--tinta)}
+  #playlist button:hover{background:var(--azul-claro)}
+  #playlist button.activa{background:var(--azul-claro);color:var(--azul);font-weight:bold}
+
+  /* Portada */
+  #portada{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    background:linear-gradient(180deg,var(--azul) 0 62%,var(--papel) 62%);padding:2rem;scroll-margin-top:0}
+  .portada-caja{background:#fff;border:1px solid var(--borde);border-top:8px solid var(--verde);padding:2.5rem 2rem;max-width:640px;width:100%;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .portada-img{display:block;margin:0 auto 1.2rem;max-width:100%;max-height:200px;width:auto;height:auto;object-fit:contain}
+  .inst{font-family:"Trebuchet MS",sans-serif;color:var(--suave);font-size:1rem;margin:0;max-width:none}
+  .portada-caja h1{font-size:2.4rem;color:var(--azul);margin:1.2rem 0 .3rem;line-height:1.15}
+  .sub{font-size:1.1rem;color:var(--suave);margin-bottom:1.8rem}
+  .datos{text-align:left;border-top:1px solid var(--borde);padding-top:1.2rem;font-size:.98rem}
+  .datos p{margin:.25rem 0;max-width:none}
+  .datos strong{display:inline-block;min-width:130px;color:var(--azul)}
+
+  /* Tablas */
+  table{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.92rem;background:#fff}
+  th,td{border:1px solid var(--borde);padding:.6rem .7rem;text-align:left;vertical-align:top}
+  th{background:var(--azul);color:#fff}
+  .tabla-scroll{overflow-x:auto}
+
+  .comp{background:#fff;border:1px solid var(--borde);border-left:6px solid var(--verde);padding:1rem 1.2rem;margin-bottom:1rem}
+  .comp p{margin:0 0 .4rem}
+
+  /* Reglamento */
+  .reglamento{background:#fff;border:1px solid var(--borde);border-left:6px solid var(--verde);padding:1rem 1.2rem 1rem 2.4rem;margin-bottom:1rem}
+  .reglamento li{margin:.3rem 0}
+
+  /* Unidades */
+  details{background:#fff;border:1px solid var(--borde);margin-bottom:.8rem;scroll-margin-top:3.5rem}
+  summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:bold;color:var(--azul);list-style-position:inside}
+  summary:hover{background:var(--azul-claro)}
+  .detalle{padding:.5rem 1.2rem 1.2rem;border-top:1px solid var(--borde)}
+  .btn-ver{background:var(--azul);color:#fff;border:0;padding:.6rem 1.2rem;border-radius:4px;font-size:.95rem;cursor:pointer;margin:.5rem 0}
+  .btn-ver:hover{background:var(--verde)}
+
+  /* Visor PDF en la página */
+  .visor-inline{background:#fff;border:1px solid var(--borde);border-top:4px solid var(--verde);margin:1rem 0 1.5rem;scroll-margin-top:60px}
+  .visor-inline[hidden]{display:none}
+  .visor-inline .barra{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem .8rem;background:var(--azul-claro);font-family:"Trebuchet MS",sans-serif;font-size:.9rem}
+  .visor-inline .barra button{background:var(--azul);color:#fff;border:0;padding:.35rem .8rem;border-radius:4px;cursor:pointer}
+  .visor-inline iframe{width:100%;height:80vh;border:0;display:block}
+
+  .conclusion{background:#fff;border:1px solid var(--borde);padding:1.2rem 1.4rem;margin-bottom:1.2rem}
+  .conclusion h3{margin-top:0}
+  .conclusion p{margin:0}
+  .refs{list-style:none;padding:0}
+  .refs li{background:#fff;border:1px solid var(--borde);padding:.7rem 1rem;margin-bottom:.5rem;font-size:.95rem;padding-left:2.2rem;text-indent:-1.2rem}
+  footer{text-align:center;padding:2rem 1rem;color:var(--suave);font-size:.85rem;font-family:"Trebuchet MS",sans-serif}
+
+  @media (max-width:600px){
+    .portada-caja h1{font-size:1.8rem}
+    .datos strong{display:block;min-width:0}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media print{
+    nav,.musica,.visor-inline{display:none}
+    section,#portada{page-break-after:always}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Navegación principal">
+  <a href="#portada">Portada</a>
+  <a href="#introduccion">Introducción</a>
+  <a href="#competencias">Competencias</a>
+  <a href="#reglamento">Reglamento interno</a>
+  <a href="#evaluacion">Evaluación</a>
+  <a href="#temario">Temario</a>
+  <a href="#unidades">Unidades</a>
+  <span class="sep" aria-hidden="true">|</span>
+  <a class="unidad" href="#unidad1" title="Unidad 1: Introducción">U1</a>
+  <a class="unidad" href="#unidad2" title="Unidad 2: Administración y el entorno en las empresas">U2</a>
+  <a class="unidad" href="#unidad3" title="Unidad 3: Toma de decisiones">U3</a>
+  <a class="unidad" href="#unidad4" title="Unidad 4: Mecánica del proceso administrativo">U4</a>
+  <a class="unidad" href="#unidad5" title="Unidad 5: Dinámica del proceso administrativo">U5</a>
+  <a class="unidad" href="#unidad6" title="Unidad 6: Administración de proyectos">U6</a>
+  <span class="sep" aria-hidden="true">|</span>
+  <a href="#conclusiones">Conclusiones</a>
+  <a href="#referencias">Referencias</a>
+</nav>
+
+<div class="musica">
+  <div class="panel-musica" id="panelMusica" hidden>
+    <select id="selectorLista" aria-label="Elegir playlist"></select>
+    <div class="cabeza">Sonando: <strong id="tituloCancion">—</strong></div>
+    <audio id="reproductor" controls></audio>
+    <div class="controles">
+      <button type="button" id="btnAnterior" aria-label="Canción anterior">⏮ Anterior</button>
+      <button type="button" id="btnSiguiente" aria-label="Canción siguiente">Siguiente ⏭</button>
+    </div>
+    <ul id="playlist"></ul>
+  </div>
+  <button type="button" class="btn-musica" id="btnMusica" aria-expanded="false" aria-controls="panelMusica">🎵 Música</button>
+</div>
+
+<!-- PORTADA -->
+<header id="portada">
+  <div class="portada-caja">
+    <!-- Cambia "portada.png" por el nombre de tu imagen (misma carpeta que este HTML) -->
+    <img class="portada-img" src="logo.png" alt="Logotipo o imagen de portada" onerror="this.hidden=true">
+    <p class="inst">Instituto Tecnológico de Lázaro Cárdenas</p>
+    <p class="inst">Ingeniería en Sistemas Computacionales</p>
+    <h1>Portafolio de Evidencias</h1>
+    <p class="sub">Taller de Administración</p>
+    <div class="datos">
+      <p><strong>Alumno:</strong> Carranza Aguilar Julian Micheell</p>
+      <p><strong>N. Control:</strong> 26560319</p>
+      <p><strong>Grupo / Semestre:</strong> 11T</p>
+      <p><strong>Docente:</strong> Dra. Ma. de los Ángeles Farías Padilla</p>
+      <p><strong>Ciclo escolar:</strong> 2026</p>
+      <p><strong>Fecha de entrega:</strong> <span class="pendiente">15/12/2026</span></p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- INTRODUCCIÓN -->
+<section id="introduccion">
+  <h2>Introducción</h2>
+  <p>Este portafolio reúne las evidencias de aprendizaje que desarrollé durante el curso de <strong>Taller de Administración</strong>. Su propósito es mostrar mi avance, los conocimientos adquiridos y el trabajo realizado en cada unidad.</p>
+  <p>El documento está organizado en competencias, reglamento interno, criterios de evaluación, temario, presentación de cada unidad, tareas, actividades, examen y conclusiones. En cada apartado se incluyen los productos elaborados y una breve reflexión sobre lo aprendido.</p>
+  <p>Con este trabajo busco demostrar el logro de los objetivos del curso y reconocer las áreas en las que puedo seguir mejorando.</p>
+</section>
+
+<!-- COMPETENCIAS -->
+<section id="competencias">
+  <h2>Competencias</h2>
+  <h3>Competencia específica de la asignatura</h3>
+  <div class="comp">
+    <p>Comprender y aplicar los principios generales de la administración y su proceso en las estructuras y funciones fundamentales de las organizaciones, acorde a las necesidades de las mismas, para contribuir sustantivamente con los procesos de planeación y toma de decisiones, con una visión crítica del contexto empresarial.</p>
+  </div>
+  <h3>Competencias previas</h3>
+  <div class="comp">
+    <p>Compromiso ético.</p>
+    <p>Habilidades para la comprensión de la lectura y redacción de textos.</p>
+    <p>Capacidad para trabajar en equipo.</p>
+  </div>
+</section>
+
+<!-- REGLAMENTO INTERNO -->
+<section id="reglamento">
+  <h2>Reglamento interno</h2>
+  <ul class="reglamento">
+    <li>Puntualidad.</li>
+    <li>Asistencia.</li>
+    <li>Respeto hacia los compañeros y docentes.</li>
+    <li>Participación.</li>
+    <li>Respetar la participación de sus compañer@s.</li>
+    <li>Entrega oportuna de actividades y tareas.</li>
+    <li>Acreditar las 6 unidades para acreditar la materia.</li>
+    <li>Celular en modo vibrador.</li>
+    <li>No comer dentro del aula.</li>
+    <li>Mantener limpia el aula.</li>
+    <li>Apagar las luces y los aires acondicionados al salir.</li>
+    <li>Hacer uso correcto de las instalaciones del ITLAC: sanitarios, papel, jardines, laboratorios, butacas, pintarrón y cañón proyector.</li>
+    <li>No introducir a la institución plástico de un solo uso.</li>
+  </ul>
+</section>
+
+<!-- CRITERIOS DE EVALUACIÓN -->
+<section id="evaluacion">
+  <h2>Criterios de evaluación</h2>
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Criterio</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Examen</td><td>50%</td></tr>
+        <tr><td>Tareas</td><td>10%</td></tr>
+        <tr><td>Asistencia</td><td>5%</td></tr>
+        <tr><td>Investigación</td><td>15%</td></tr>
+        <tr><td>Prácticas, exposiciones y/o trabajos en equipo</td><td>20%</td></tr>
+        <tr><td>Portafolio de evidencias</td><td>25%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TEMARIO -->
+<section id="temario">
+  <h2>Temario</h2>
+  <div class="tabla-scroll">
+  <table>
+    <thead><tr><th>Unidad</th><th>Nombre</th><th>Temas</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Introducción</td><td>1.1 Definición y objetivo<br>1.2 Definición de empresa y su clasificación<br>1.3 Áreas básicas de una organización<br>1.4 Proceso administrativo y administración de recursos<br>1.5 Desempeño gerencial y organizacional<br>1.6 Tipos de gerentes<br>1.7 Destrezas gerenciales</td></tr>
+      <tr><td>2</td><td>Administración y el entorno en las empresas</td><td>2.1 Introducción<br>2.2 Modelo de sistemas abiertos<br>2.3 Medio externo de las empresas<br>2.4 Medio interno de las empresas<br>2.5 Cultura corporativa<br>2.6 La globalización y la administración</td></tr>
+      <tr><td>3</td><td>Toma de decisiones</td><td>3.1 Corrientes del pensamiento sobre toma de decisiones<br>3.2 Niveles de toma de decisiones en una organización<br>3.3 Estilos de toma de decisiones<br>3.4 Toma de decisiones en diferentes condiciones<br>3.5 Pasos para el proceso de toma de decisiones</td></tr>
+      <tr><td>4</td><td>Mecánica del proceso administrativo</td><td>4.1 Planeación<br>&nbsp;&nbsp;&nbsp; 4.1.1 Elementos y principios de la planeación<br>&nbsp;&nbsp;&nbsp; 4.1.2 Estrategias<br>&nbsp;&nbsp;&nbsp; 4.1.3 Técnicas cuantitativas y cualitativas de planeación<br>&nbsp;&nbsp;&nbsp; 4.1.4 Planeación estratégica, táctica y operativa<br>&nbsp;&nbsp;&nbsp; 4.1.5 Análisis FODA<br>4.2 Organización<br>&nbsp;&nbsp;&nbsp; 4.2.1 Concepto e importancia<br>&nbsp;&nbsp;&nbsp; 4.2.2 Proceso de organización, tipos y técnicas de organización</td></tr>
+      <tr><td>5</td><td>Dinámica del proceso administrativo</td><td>5.1 Dirección<br>&nbsp;&nbsp;&nbsp; 5.1.1 Concepto, importancia y principios<br>&nbsp;&nbsp;&nbsp; 5.1.2 Toma de decisiones<br>&nbsp;&nbsp;&nbsp; 5.1.3 Factor humano<br>&nbsp;&nbsp;&nbsp; 5.1.4 Relación entre el proceso administrativo y la toma de decisiones<br>5.2 Control<br>&nbsp;&nbsp;&nbsp; 5.2.1 Concepto, importancia y principios<br>&nbsp;&nbsp;&nbsp; 5.2.2 Proceso de control<br>&nbsp;&nbsp;&nbsp; 5.2.3 Técnicas cuantitativas y cualitativas<br>5.3 Análisis de costos</td></tr>
+      <tr><td>6</td><td>Administración de proyectos</td><td>6.1 Situación actual del entorno<br>6.2 Fundamentos<br>6.3 Etapas de la administración de proyectos<br>6.4 Metodología de administración de proyectos</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- UNIDADES -->
+<section id="unidades">
+  <h2>Unidades</h2>
+  <p>Despliega cada unidad para ver su presentación, tareas, actividades, examen y conclusión.</p>
+
+  <!-- UNIDAD 1 -->
+  <details id="unidad1" open>
+    <summary>Unidad 1: Introducción</summary>
+    <div class="detalle">
+      <h3>Presentación de la unidad</h3>
+      <button type="button" class="btn-ver" data-pdf="PRSENTACION Taller admon UI.pdf" data-titulo="Presentación de la unidad 1">Ver presentación</button>
+
+      <h3>Tareas</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Tarea</th><th>Fecha</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Tarea 1</td><td>00/00/2026</td><td><a href="u1tarea1.pdf" class="ver-flotante" data-titulo="Tarea 1 - Unidad 1">Ver archivo</a></td></tr>
+          <tr><td>Tarea 2</td><td>00/00/2026</td><td><a href="u1tarea2.pdf" class="ver-flotante" data-titulo="Tarea 2 - Unidad 1">Ver archivo</a></td></tr>
+          <tr><td>Tarea 3</td><td>31/08/2026</td><td><a href="u1mapamental31ago26.pdf" class="ver-flotante" data-titulo="Tarea 3 - Unidad 1">Ver archivo</a></td></tr>
+          <tr><td>Tarea 4</td><td>07/09/2026</td><td><a href="u1Desempeño gerencial y organizacional7sep26.pdf" class="ver-flotante" data-titulo="Tarea 4 - Unidad 1">Ver archivo</a></td></tr>
+          <tr><td>Tarea 5</td><td>08/09/2026</td><td><a href="u1Clasificación de Empresas7sep26.pdf" class="ver-flotante" data-titulo="Tarea 5 - Unidad 1">Ver archivo</a></td></tr>
+          <tr><td>Tarea 6</td><td>09/09/2026</td><td><a href="u1Identificar las áreas básicas de una organización real9sep26.pdf" class="ver-flotante" data-titulo="Tarea 6 - Unidad 1">Ver archivo</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Actividades</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Actividad</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Actividad 1</td><td><a href="empresas.pdf" class="ver-flotante" data-titulo="Actividad 1 - Unidad 1">Ver archivo</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Exámenes</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Examen</th><th>Fecha</th><th>Calificación</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Examen diagnóstico</td><td>25/08/2026</td><td>14/20</td><td><a href="diagnostico.pdf" class="ver-flotante" data-titulo="Examen diagnóstico">Ver examen</a></td></tr>
+          <tr><td>Examen de la unidad 1</td><td>15/09/2026</td><td>8/15</td><td><a href="unidad1.pdf" class="ver-flotante" data-titulo="Examen de la unidad 1">Ver examen</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Conclusión de la unidad</h3>
+      <div class="conclusion">
+        <p>La administración es el proceso de planear, organizar, dirigir y controlar los recursos de una organización para alcanzar sus metas con eficiencia y eficacia. Un buen desempeño organizacional necesita las dos cosas a la vez. El caso TechStart vs. DevFail lo muestra: una empresa fue eficiente pero no eficaz, y la otra eficaz pero no eficiente. Para dirigir bien se necesita conocer los tipos de empresa, las áreas funcionales, los niveles gerenciales y el equilibrio entre las habilidades técnicas, humanas y conceptuales de Katz.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- UNIDAD 2 -->
+  <details id="unidad2">
+    <summary>Unidad 2: Administración y el entorno en las empresas</summary>
+    <div class="detalle">
+      <h3>Presentación de la unidad</h3>
+      <button type="button" class="btn-ver" data-pdf="presentacionunidad2.pdf" data-titulo="Presentación de la unidad 2">Ver presentación</button>
+
+      <h3>Tareas</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Tarea</th><th>Fecha</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Tarea 1</td><td>23/09/2026</td><td><a href="peste.pdf" class="ver-flotante" data-titulo="Tarea 1 - Unidad 2">Ver archivo</a></td></tr>
+          <tr><td>Tarea 2</td><td>24/09/2026</td><td><a href="20260924144231.pdf" class="ver-flotante" data-titulo="Tarea 2 - Unidad 2">Ver archivo</a></td></tr>
+          <tr><td>Tarea 3</td><td>25/09/2026</td><td><a href="u2Presentación impacto globalizacion en la administracion contemporanea25sep26.pdf" class="ver-flotante" data-titulo="Tarea 3 - Unidad 2">Ver archivo</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Examen</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Examen</th><th>Fecha</th><th>Calificación</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Examen de la unidad 2</td><td>06/10/2026</td><td>10/10</td><td><a href="unidad2.pdf" class="ver-flotante" data-titulo="Examen de la unidad 2">Ver examen</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Conclusión de la unidad</h3>
+      <div class="conclusion">
+        <p>La empresa es un sistema abierto que recibe entradas, las transforma, genera salidas y se ajusta con la retroalimentación del entorno. Por eso debe analizar el medio externo (macroentorno con PESTEL y microentorno con las 5 fuerzas de Porter) y el medio interno (estructura, recursos y cultura corporativa). La globalización añade oportunidades, pero también retos de diversidad cultural, competencia y cadenas de suministro. Conocer el entorno permite anticipar riesgos y aprovechar oportunidades.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- UNIDAD 3 -->
+  <details id="unidad3">
+    <summary>Unidad 3: Toma de decisiones</summary>
+    <div class="detalle">
+      <h3>Presentación de la unidad</h3>
+      <button type="button" class="btn-ver" data-pdf="Unidad III Taller Administracion.pdf" data-titulo="Presentación de la unidad 3">Ver presentación</button>
+
+      <h3>Tareas</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Tarea</th><th>Fecha</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Tarea 1</td><td>19/10/2026</td><td><a href="u3Análisis en la toma de decisiones 191026.pdf" class="ver-flotante" data-titulo="Tarea 1 - Unidad 3">Ver archivo</a></td></tr>
+          <tr><td>Tarea 2</td><td>22/10/2026</td><td><a href="u3DNC22oct26.pdf" class="ver-flotante" data-titulo="Tarea 2 - Unidad 3">Ver archivo</a></td></tr>
+          <tr><td>Tarea 3</td><td>26/10/2026</td><td><a href="u3actividad 3 admin26oct26.pdf" class="ver-flotante" data-titulo="Tarea 3 - Unidad 3">Ver archivo</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Actividades</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Actividad</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Actividad 1</td><td><a href="actividadu3.pdf" class="ver-flotante" data-titulo="Actividad 1 - Unidad 3">Ver archivo</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Examen</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Examen</th><th>Fecha</th><th>Calificación</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Examen de la unidad 3</td><td>27/10/2026</td><td>7/9</td><td><a href="unidad3.pdf" class="ver-flotante" data-titulo="Examen de la unidad 3">Ver examen</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Conclusión de la unidad</h3>
+      <div class="conclusion">
+        <p>Una buena decisión es un proceso, no solo un resultado. Exige entender el problema, reconocer los límites de la información y los sesgos, y comparar alternativas con criterios claros, por ejemplo con una matriz de decisión ponderada. También exige considerar riesgos y consecuencias, implementar y aprender de los resultados. El pensamiento sistémico ayuda a evitar las fallas del pensamiento lineal. Decidir mejor no elimina la incertidumbre; significa gestionarla de manera consciente.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- UNIDAD 4 -->
+  <details id="unidad4">
+    <summary>Unidad 4: Mecánica del proceso administrativo</summary>
+    <div class="detalle">
+      <h3>Presentación de la unidad</h3>
+      <button type="button" class="btn-ver" data-pdf="Unidad IV Taller Administracion.pdf" data-titulo="Presentación de la unidad 4">Ver presentación</button>
+
+      <h3>Tareas</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Tarea</th><th>Fecha</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Tarea 1</td><td>30/10/2026</td><td><a href="u4investigacionaplicada301026.pdf" class="ver-flotante" data-titulo="Tarea 1 - Unidad 4">Ver archivo</a></td></tr>
+          <tr><td>Tarea 2</td><td>03/11/2026</td><td><a href="u420261103190009.pdf" class="ver-flotante" data-titulo="Tarea 2 - Unidad 4">Ver archivo</a></td></tr>
+          <tr><td>Tarea 3</td><td>06/11/2026</td><td><a href="u4Taller de Administración FODA Caso Real6nov26.pdf" class="ver-flotante" data-titulo="Tarea 3 - Unidad 4">Ver archivo</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Actividades</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Actividad</th><th>Evidencia</th></tr></thead>
+        <tbody>
+            <tr><td>Actividad 1</td><td><a href="fodasss.pdf" class="ver-flotante" data-titulo="Actividad 1 - Unidad 4">Ver archivo</a></td></tr>
+            <tr><td>Actividad 2</td><td><a href="actividadu4.pdf" class="ver-flotante" data-titulo="Actividad 2 - Unidad 4">Ver archivo</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Examen</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Examen</th><th>Fecha</th><th>Calificación</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Examen de la unidad 4</td><td>05/11/2026</td><td>16/20</td><td><a href="examenu4.pdf" class="ver-flotante" data-titulo="Examen de la unidad 4">Ver examen</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Conclusión de la unidad</h3>
+      <div class="conclusion">
+        <p>La planeación define objetivos y estrategias en tres niveles: estratégico, táctico y operativo. Se apoya en herramientas como el análisis FODA, el método Delphi y el ciclo PDCA. La organización convierte lo planeado en una estructura con roles, jerarquías y recursos, y elimina duplicidades de esfuerzo. La estructura (lineal, funcional, línea-staff o matricial) debe elegirse según las necesidades de la empresa, y cada una tiene ventajas y retos propios.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- UNIDAD 5 -->
+  <details id="unidad5">
+    <summary>Unidad 5: Dinámica del proceso administrativo</summary>
+    <div class="detalle">
+      <h3>Presentación de la unidad</h3>
+      <button type="button" class="btn-ver" data-pdf="Unidad V Taller Administracion.pdf" data-titulo="Presentación de la unidad 5">Ver presentación</button>
+
+      <h3>Tareas</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Tarea</th><th>Fecha</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Tarea 1</td><td>13/11/2026</td><td><a href="u5Taller de Administración Caso de Estudio13nov26.pdf" class="ver-flotante" data-titulo="Tarea 1 - Unidad 5">Ver archivo</a></td></tr>
+          <tr><td>Tarea 2</td><td>17/11/2026</td><td><a href="u5Diseño de sistema17nov26.pdf" class="ver-flotante" data-titulo="Tarea 2 - Unidad 5">Ver archivo</a></td></tr>
+          <tr><td>Tarea 3</td><td>20/11/2026</td><td><a href="u5Auditoria-20nov26.pdf" class="ver-flotante" data-titulo="Tarea 3 - Unidad 5">Ver archivo</a></td></tr>
+          <tr><td>Tarea 4</td><td>20/11/2026</td><td><a href="rutina .pdf" class="ver-flotante" data-titulo="Tarea 4 - Unidad 5">Ver archivo</a></td></tr>
+        
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Examen</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Examen</th><th>Fecha</th><th>Calificación</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <!-- Completa con los datos reales del examen de la unidad 5 -->
+          <tr><td>Examen de la unidad 5</td><td>24/11/2026</td><td>18/20</td><td><a href="examen u5.pdf" class="ver-flotante" data-titulo="Examen de la unidad 5">Ver examen</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Conclusión de la unidad</h3>
+      <div class="conclusion">
+        <p>La dirección convierte los planes en acción mediante liderazgo, motivación, comunicación y toma de decisiones. El factor humano es el activo más estratégico, y teorías como X/Y, Maslow y Herzberg ayudan a gestionarlo. El control cierra el ciclo: mide el desempeño real contra los estándares y corrige desviaciones, de forma preventiva, concurrente o posterior. El análisis de costos, con el punto de equilibrio, complementa el control financiero.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- UNIDAD 6 -->
+  <details id="unidad6">
+    <summary>Unidad 6: Administración de proyectos</summary>
+    <div class="detalle">
+      <h3>Presentación de la unidad</h3>
+      <button type="button" class="btn-ver" data-pdf="Administración de proyectos.pdf" data-titulo="Presentación de la unidad 6">Ver presentación</button>
+
+      <h3>Tareas</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Tarea</th><th>Fecha</th><th>Evidencia</th></tr></thead>
+        <tbody>
+            <tr><td>Tarea 1</td><td>04/12/2026</td><td><a href="semanabien.pdf" class="ver-flotante" data-titulo="Tarea 1 - Unidad 6">Ver archivo</a></td></tr>
+            <tr><td>Tarea 2</td><td>04/12/2026</td><td><a href="Proyecto de mejora (1).pdf" class="ver-flotante" data-titulo="Tarea 2 - Unidad 6">Ver archivo</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Proyecto</h3>
+      <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Proyecto</th><th>Fecha</th><th>Evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Proyecto de la unidad 6</td><td>10/12/2026</td><td><a href="Video Administracion (1) (1) (1) (1).mp4" class="ver-flotante" data-titulo="Proyecto de la unidad 6 (video)">Ver video</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>Conclusión de la unidad</h3>
+      <div class="conclusion">
+        <p>Los proyectos son el medio con que las organizaciones convierten su estrategia en resultados, en un entorno cambiante y exigente. Un proyecto es un esfuerzo temporal y único que equilibra alcance, tiempo y costo sin sacrificar la calidad. Recorre cinco etapas: inicio, planeación, ejecución, seguimiento y control, y cierre. La metodología (predictiva, ágil o híbrida) se elige según qué tan estables sean los requisitos. En síntesis, administrar bien un proyecto es decidir con información, coordinar personas y entregar valor.</p>
+      </div>
+    </div>
+  </details>
+</section>
+<!-- CONCLUSIONES -->
+<section id="conclusiones">
+  <h2>Conclusiones</h2>
+  <h3>Conclusión general</h3>
+  <div class="conclusion">
+    <p>La administración es un proceso continuo que articula la fase mecánica y la fase dinámica dentro de un entorno cambiante. A lo largo de este ciclo, la toma de decisiones actúa como eje transversal para equilibrar eficiencia y eficacia, logrando así el cumplimiento de los objetivos organizacionales y la mejora continua.</p>
+  </div>
+</section>
+<!-- REFERENCIAS -->
+<section id="referencias">
+  <h2>Referencias</h2>
+    <ol>
+    <li>Nicole Roldán, P. (2025, 10 de marzo). <em>Organización: qué es, tipos y ejemplos.</em> Economipedia. <a href="https://economipedia.com/definiciones/organizacion.html" target="_blank" rel="noopener">https://economipedia.com/definiciones/organizacion.html</a></li>
+    <li>Equipo editorial Etecé. (2026, 5 de marzo). <em>Planeación.</em> Concepto.de. Recuperado el 26 de agosto de 2026, de <a href="https://concepto.de/planeacion/" target="_blank" rel="noopener">https://concepto.de/planeacion/</a></li>
+    <li>Cedeño, A. (s. f.). <em>Tema II. Áreas básicas. Unidad I Administración de Empresas</em> [Presentación de diapositivas]. SlideShare. <a href="https://www.slideshare.net/slideshow/unidad-i-administracin-de-empresastema-2-reas-bsicas/249426222" target="_blank" rel="noopener">https://www.slideshare.net/slideshow/unidad-i-administracin-de-empresastema-2-reas-bsicas/249426222</a></li>
+    <li>Aleman, A. (s. f.). <em>Áreas básicas de la empresa Coca-Cola</em> [PDF]. Scribd. <a href="https://www.scribd.com/document/456890688/AREAS-BASICAS-DE-LA-EMPRESA-COCA-pdf" target="_blank" rel="noopener">https://www.scribd.com/document/456890688/AREAS-BASICAS-DE-LA-EMPRESA-COCA-pdf</a></li>
+    <li>GARRA117. (s. f.). <em>Áreas básicas de una organización</em> [Documento]. Scribd. <a href="https://www.scribd.com/document/95377413/Areas-Basicas-de-Una-Organizacion" target="_blank" rel="noopener">https://www.scribd.com/document/95377413/Areas-Basicas-de-Una-Organizacion</a></li>
+    <li>Carter, M. (2024, 24 de septiembre). <em>Conozca el organigrama de Coca Cola: un análisis detallado.</em> Boardmix. <a href="https://boardmix.com/es/analysis/coca-cola-organizational-chart/" target="_blank" rel="noopener">https://boardmix.com/es/analysis/coca-cola-organizational-chart/</a></li>
+    <li>KIO IT Services. (s. f.). <em>KIO IT Services.</em> <a href="https://www.kio.tech/" target="_blank" rel="noopener">https://www.kio.tech/</a></li>
+  </ol>
+</section>
+</main>
+<footer>
+  Portafolio de Evidencias · Carranza Aguilar Julian Micheell · 2026
+</footer>
+<script>
+  // --- Visor de PDF dentro de la página ---
+  const visor = document.createElement('div');
+  visor.className = 'visor-inline';
+  visor.hidden = true;
+  visor.innerHTML = `
+    <div class="barra">
+      <strong id="visor-titulo">Evidencia</strong>
+      <span><a id="visor-descarga" href="#" download>Descargar</a>
+      <button type="button" id="visor-cerrar">Cerrar ✕</button></span>
+    </div>
+    <iframe id="visor-marco" title="Documento PDF"></iframe>`;
+  document.body.appendChild(visor);
+  const marco = visor.querySelector('#visor-marco');
+  let actual = null;
+
+  function cerrar(){
+    visor.hidden = true;
+    marco.src = 'about:blank';
+    actual = null;
+  }
+  document.querySelectorAll('.btn-ver, .ver-flotante').forEach(b => {
+    b.addEventListener('click', e => {
+      e.preventDefault();
+      if (actual === b && !visor.hidden) { cerrar(); return; }
+      const ruta = (b.dataset.pdf || b.getAttribute('href')).trim();
+      actual = b;
+      marco.src = ruta;
+      visor.querySelector('#visor-titulo').textContent = b.dataset.titulo || 'Evidencia';
+      visor.querySelector('#visor-descarga').href = ruta;
+      (b.closest('.tabla-scroll') || b).insertAdjacentElement('afterend', visor);
+      visor.hidden = false;
+      visor.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  visor.querySelector('#visor-cerrar').addEventListener('click', cerrar);
+  // --- Menú: al ir a una unidad, la despliega ---
+  function abrirUnidadDelHash(){
+    const el = document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') {
+      el.open = true;
+      setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 0);
+    }
+  }
+  window.addEventListener('hashchange', abrirUnidadDelHash);
+  abrirUnidadDelHash();
+  // --- Música ---
+  // EDITA ESTA LISTA: archivo (en la misma carpeta que el HTML) y nombre a mostrar
+  // Cada apartado es una playlist. Para agregar otro, copia un bloque { nombre, canciones }
+  const playlists = [
+    { nombre: 'Para estudiar', canciones: [
+      { archivo: 'Nasa Histoires - Señor Tic Tac (Audiocover).mp3', nombre: 'Señor Tic Tac' },
+      { archivo: 'Esperón - Ella [Letra].mp3', nombre: 'Ella' },
+      { archivo: 'Nasa Histoires - Garras (Video Oficial).mp3', nombre: 'Garras' },
+      { archivo: 'Esperón - Me Voy A Morir Si No Me Besas Ahora Mismo (LETRA).mp3', nombre: 'Me Voy A Morir Si No Me Besas Ahora Mismo' },
+      { archivo: 'El Cuarteto de Nos - Enamorado tuyo (Letra Lyrics).mp3', nombre: 'Enamorado tuyo' },
+      { archivo: 'Esperón - Tristella.mp3', nombre: 'Tristella' },
+      { archivo: 'La La Love You, Axolotes Mexicanos - El Fin Del Mundo (Letra Lyrics).mp3', nombre: 'El Fin Del Mundo' },
+      { archivo: 'Nasa Histoires - Años.mp3', nombre: 'Años' },
+      { archivo: 'Nasa Histoires - Ballenas (Video Oficial).mp3', nombre: 'Ballenas' },
+      { archivo: 'Nasa Histoires - Cactus (Audiocover).mp3', nombre: 'Cactus' },
+      { archivo: 'Nasa Histoires - Cafés Clandestinos.mp3', nombre: 'Cafés Clandestinos' },
+      { archivo: 'Nasa Histoires - Diente de león (Lyric video oficial).mp3', nombre: 'Diente de león' },
+      { archivo: 'Nasa Histoires - Girasol (Audiocover).mp3', nombre: 'Girasol' },
+      { archivo: 'Nasa Histoires - La Gata Negra feat. Francisco Martí.mp3', nombre: 'La Gata Negra' },
+      { archivo: 'Nasa Histoires - Luciérnaga Artificial feat. Lucille Dupin.mp3', nombre: 'Luciérnaga Artificial' },
+      { archivo: 'Nasa Histoires - Niña Primavera (Audiocover).mp3', nombre: 'Niña Primavera' },
+      { archivo: 'Nasa Histoires - Sin Sentidos (Audiocover).mp3', nombre: 'Sin Sentidos' },
+      { archivo: 'Nasa Histoires - Trébol (Video Oficial).mp3', nombre: 'Trébol' },
+      { archivo: 'Nasa Histoires - Urutau (Lyric Video).mp3', nombre: 'Urutau' },
+      { archivo: 'Nasa Histoires - Zorro (Video Oficial).mp3', nombre: 'Zorro' },
+      { archivo: 'Nasa Histoires, Carlos Sadness - Quemar Mis Barcos (Lyric Video).mp3', nombre: 'Quemar Mis Barcos' },
+      { archivo: 'Nasa Histoires, Pedrina - Florecer Contigo (Video Oficial).mp3', nombre: 'Florecer Contigo' },
+      { archivo: 'Presa.mp3', nombre: 'Presa' }
+    ]},
+    { nombre: 'Villancicos', canciones: [
+      { archivo: 'Los Villancicos Tradicionales.mp3', nombre: 'Villancicos 1 hora' }
+    ]}
+  ];
+  const audio = document.getElementById('reproductor');
+  const panel = document.getElementById('panelMusica');
+  const btnMusica = document.getElementById('btnMusica');
+  const ul = document.getElementById('playlist');
+  const titulo = document.getElementById('tituloCancion');
+  const selector = document.getElementById('selectorLista');
+  let canciones = playlists[0].canciones;
+  let indice = 0;
+  playlists.forEach((p, i) => selector.add(new Option(p.nombre, i)));
+  selector.hidden = playlists.length < 2; // sin selector si solo hay una playlist
+  function dibujarLista(){
+    ul.innerHTML = '';
+    canciones.forEach((c, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = (i + 1) + '. ' + c.nombre;
+      b.addEventListener('click', () => reproducir(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+  selector.addEventListener('change', () => {
+    canciones = playlists[selector.value].canciones;
+    dibujarLista();
+    reproducir(0);
+  });
+  function marcar(){
+    titulo.textContent = canciones[indice].nombre;
+    ul.querySelectorAll('button').forEach((b, i) => b.classList.toggle('activa', i === indice));
+  }
+  function cargar(i){
+    indice = (i + canciones.length) % canciones.length;
+    audio.src = encodeURI(canciones[indice].archivo).replace(/\[/g, '%5B').replace(/\]/g, '%5D');
+    marcar();
+  }
+  function reproducir(i){
+    cargar(i);
+    audio.play().catch(() => {});
+  }
+  audio.volume = 0.4;
+  dibujarLista();
+  cargar(0);
+  audio.addEventListener('ended', () => reproducir(indice + 1)); // pasa a la siguiente sola
+  document.getElementById('btnSiguiente').addEventListener('click', () => reproducir(indice + 1));
+  document.getElementById('btnAnterior').addEventListener('click', () => reproducir(indice - 1));
+
+  btnMusica.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    btnMusica.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+  // --- Al imprimir, despliega todas las unidades ---
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('details').forEach(d => d.open = true);
+  });
+</script>
+</body>
+</html>
